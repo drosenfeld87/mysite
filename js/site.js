@@ -6,7 +6,7 @@
      4. Prototype videos
      5. Headline weight swap (home page)
      6. Y2K extras: sparkle trail, banner pause button
-     7. Contact form: "Sending…" state and a message if it fails
+     7. Contact form: messages for fields that need fixing, "Sending…" state, and a message if sending fails
    ===================================================================== */
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -170,7 +170,7 @@ rememberedSwitch({
    instead of leaving the visitor waiting. Without JavaScript the form still posts the normal way. */
 (() => {
   const form = document.querySelector('form[action*="formsubmit.co"]');
-  if (!form || !window.fetch || !window.AbortController) return;
+  if (!form || !window.fetch || !window.AbortController) return;  // older browsers: the browser's own checks and a normal post
   const button = form.querySelector('button[type="submit"]');
   const status = form.querySelector("[data-form-status]");
   const buttonLabel = button.innerHTML;
@@ -178,9 +178,35 @@ rememberedSwitch({
     '<a class="link-cta" href="https://www.linkedin.com/in/debbie-rosenfeld" target="_blank" rel="noopener">' +
     'message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.';
 
+  // Field messages: shown when Send is pressed, and when someone leaves a field they typed in.
+  // Once a message shows, it updates as they type, so it disappears as soon as the field is fixed.
+  form.noValidate = true;  // use these messages instead of the browser's own pop-ups
+  const fields = [...form.querySelectorAll(".field")];
+  const messageFor = field => {
+    const value = field.value.trim();
+    if (field.name === "name" && !value) return "Please enter your name.";
+    if (field.name === "email" && !value) return "Please enter your email address.";
+    if (field.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Please enter a full email address, like name@example.com.";
+    if (field.name === "message" && !value) return "Please write a message.";
+    return "";
+  };
+  const check = field => {
+    const message = messageFor(field), error = document.getElementById(field.id + "-error");
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
+    return !message;
+  };
+  fields.forEach(field => {
+    field.addEventListener("blur", () => { if (field.value.trim()) check(field); });
+    field.addEventListener("input", () => { if (field.hasAttribute("aria-invalid")) check(field); });
+  });
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (form.elements._honey.value) return;  // a bot filled in the hidden spam trap
+    const invalid = fields.filter(field => !check(field));
+    if (invalid.length) { invalid[0].focus(); return; }  // the screen reader reads its message via aria-describedby
     button.disabled = true;
     button.textContent = "Sending…";
     status.hidden = true;

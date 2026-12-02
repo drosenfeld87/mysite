@@ -23,26 +23,26 @@ jobs:
         run: python tests/check_site.py
 
   css:
-    # site.css is built from tailwind.css. This fails if someone edited one without rebuilding the other.
-    # Fix: run `npm run build` and commit. The correctly built file is attached to the failed run as "built-site-css".
-    name: site.css is up to date
+    # css/site.css is built from css/tailwind.css (and the classes used in the pages).
+    # If the committed site.css doesn't match, GitHub rebuilds it and commits the result,
+    # so styles can be edited on github.com without installing anything.
+    name: Rebuild site.css if needed
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-audit --no-fund
-      - name: Rebuild site.css and compare
+      - run: npm install --no-audit --no-fund --no-package-lock
+      - name: Rebuild, and commit if site.css changed
         run: |
-          npx tailwindcss -i css/tailwind.css -o "$RUNNER_TEMP/site.css" --minify
-          if ! cmp -s css/site.css "$RUNNER_TEMP/site.css"; then
-            echo "::error file=css/site.css::site.css is out of date. Run 'npm run build' and commit the result."
-            exit 1
-          fi
-      - if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: built-site-css
-          path: ${{ runner.temp }}/site.css
-
+          npx tailwindcss -i css/tailwind.css -o css/site.css --minify
+          if git diff --quiet css/site.css; then echo "site.css is up to date"; exit 0; fi
+          node scripts/bump-version.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add css/site.css index.html thanks.html projects
+          git commit -m "Rebuild site.css"
+          git push

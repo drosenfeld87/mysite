@@ -154,11 +154,14 @@
           <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
 
           <label class="meta mt-2" for="e-name">Name</label>
-          <input class="field" id="e-name" name="name" autocomplete="name" required>
+          <input class="field" id="e-name" aria-describedby="e-name-error" name="name" autocomplete="name" required>
+          <p class="field-error" id="e-name-error" hidden></p>
           <label class="meta mt-2" for="e-email">Email</label>
-          <input class="field" id="e-email" name="email" type="email" autocomplete="email" required>
+          <input class="field" id="e-email" aria-describedby="e-email-error" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" id="e-email-error" hidden></p>
           <label class="meta mt-2" for="e-msg">Message</label>
-          <textarea class="field" id="e-msg" name="message" rows="4" required></textarea>
+          <textarea class="field" id="e-msg" aria-describedby="e-msg-error" name="message" rows="4" required></textarea>
+          <p class="field-error" id="e-msg-error" hidden></p>
           <button class="btn mt-4.5" type="submit">Send &rarr;</button>
           <p class="meta mt-2" data-form-status role="status" hidden></p>
         </form>

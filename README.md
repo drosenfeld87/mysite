@@ -43,13 +43,14 @@ Y2K mode: the Now / Y2K switch turns the site into a 2002 personal homepage. Its
 `tailwind.css`. Give a section `data-window="name.exe"` to make it a Windows 98 window in Y2K mode;
 anything with class `y2k-only` shows only in Y2K mode.
 
-**After changing classes or `tailwind.css`, rebuild `site.css`** (needs Node.js), from the repo root:
+**After changing classes or `tailwind.css`, `site.css` needs rebuilding.** You don't have to do it yourself: when you push, GitHub
+rebuilds it and adds a "Rebuild site.css" commit (pull before your next change). To build it on your own computer instead (needs Node.js), from the repo root:
 ```
 npm install      # first time only
 npm run dev      # rebuilds every time you save; stop with Ctrl+C
 npm run build    # one-off, minified build, then new ?v= cache numbers: run before committing
 ```
-The Tailwind versions are pinned in `package.json`. The first `npm install` creates `package-lock.json`: commit it.
+The Tailwind versions are pinned in `package.json`. Use `npm install --no-package-lock`, so your build matches GitHub's.
 A class that isn't already used somewhere on the site won't work until you rebuild.
 
 **Cache numbers:** the pages load `css/site.css?v=…` and `js/site.js?v=…`. `npm run build` gives them a new number so
@@ -60,7 +61,8 @@ Images are WebP. Most have three sizes: `name.webp` (full), `name-1200.webp` and
 in `srcset` so phones download a smaller file. To add an image, export the three sizes, then copy an existing `<img>` tag.
 
 ## Contact form
-Uses FormSubmit (formsubmit.co). The form posts to FormSubmit's random alias for the inbox, so no email address
+Uses FormSubmit (formsubmit.co). `js/site.js` (section 7) shows a message under any field that needs fixing, changes the button to
+"Sending…", and shows a LinkedIn link if FormSubmit fails or takes more than 20 seconds. Without JavaScript the form posts normally. The form posts to FormSubmit's random alias for the inbox, so no email address
 appears in the page source. After sending, visitors land on `thanks.html` (the form's `_next` field).
 
 ## Checks
