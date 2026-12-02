@@ -241,6 +241,8 @@
     & div { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--color-line); }
     & dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); }
     & dd { font-size: 17px; line-height: 1.45; }
+    /* Phones and tablets: two columns, so the work starts sooner */
+    @variant max-lg { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
   }
   .case-cta { margin-top: -12px; }
   .case-lead { margin-top: clamp(72px, 9vw, 128px); }
