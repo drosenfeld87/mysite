@@ -82,6 +82,8 @@
 
   /* Visible keyboard focus everywhere */
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  /* Chrome doesn't flag a tabbed-to video as :focus-visible, so give videos their own ring */
+  video:focus { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
   /* Background: a magenta glow from below, a violet glow top left, a dark vignette, and still grain on top */
   body::before {
