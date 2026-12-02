@@ -7,6 +7,7 @@
      5. Headline weight swap (home page)
      6. Y2K extras: sparkle trail, banner pause button
      7. Contact form: messages for fields that need fixing, "Sending…" state, and a message if sending fails
+     8. Back-to-top button (project pages)
    ===================================================================== */
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -230,4 +231,21 @@ rememberedSwitch({
   });
   // Coming back with the browser's Back button can restore a disabled "Sending…" button: reset it
   addEventListener("pageshow", () => { button.disabled = false; button.innerHTML = buttonLabel; });
+})();
+
+/* 8. Back-to-top button (project pages): appears after scrolling down a screen and a half. Without JavaScript it's
+   always shown and jumps to the top of the page. Moves keyboard focus to the page title so Tab carries on from the top. */
+(() => {
+  const button = document.querySelector(".to-top");
+  if (!button) return;
+  const update = () => button.toggleAttribute("data-hidden", scrollY < innerHeight * 1.5);
+  update();
+  addEventListener("scroll", update, { passive: true });
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    const title = document.querySelector("h1");
+    title.setAttribute("tabindex", "-1");
+    title.focus({ preventScroll: true });
+  });
 })();

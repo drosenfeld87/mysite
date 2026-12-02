@@ -279,6 +279,17 @@
     @variant max-sm { grid-template-columns: 1fr; & .next { grid-column: 1; } }
   }
 
+  /* Back-to-top button on project pages. js/site.js adds data-hidden until you've scrolled down a screen and a half;
+     it still shows when focused with the keyboard. */
+  .to-top {
+    position: fixed; right: 16px; bottom: 16px; z-index: 40; display: grid; place-items: center; width: 48px; height: 48px;
+    border-radius: 50%; background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink);
+    font-size: 22px; line-height: 1; transition: opacity .2s, transform .2s, color .2s, border-color .2s;
+    &[data-hidden]:not(:focus-visible) { opacity: 0; transform: translateY(8px); pointer-events: none; }
+    @media (hover: hover) { &:hover { color: var(--color-accent); border-color: var(--color-accent); } }
+    @variant lg { right: 28px; bottom: 28px; }
+  }
+
   .sub-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
 
   /* Image viewer. js/site.js builds it; links with class="zoom" open it.
@@ -422,6 +433,8 @@ html.y2k {
   }
   & .btn { background: var(--win); color: #000; border-radius: 0; box-shadow: var(--bevel-out); font: 13px Tahoma, Verdana, sans-serif; }
   & .btn:active { box-shadow: var(--bevel-in); }
+  & .case a.to-top, & .case a.to-top:visited { color: #000; text-decoration: none; }
+  & .to-top { background: var(--win); color: #000; border: 0; border-radius: 0; box-shadow: var(--bevel-out); font: bold 18px Tahoma, Verdana, sans-serif; }
   & .field { background: #FFF; color: #000; padding: 4px 6px; border: 0; box-shadow: var(--bevel-in); font-family: Verdana, sans-serif; }
   & .field[aria-invalid="true"] { outline: 2px solid #8B0000; outline-offset: 1px; }
   & .field-error { color: #8B0000; font-family: Verdana, sans-serif; font-size: 13px; font-weight: bold; }
