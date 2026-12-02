@@ -44,7 +44,7 @@
 <header class="case-hero"><div class="case-hero-text"><a class="link-cta inline-block text-[15px]" href="../index.html#work">← Back to projects</a><h1 class="page-title">Request a Demo</h1><div aria-hidden="true" class="accent-rule h-1.5 w-[min(28%,180px)] bg-accent"></div><p class="text-lead max-w-[36ch]">Lead-generation landing page and sign-up flow for booking a personalized demo with an Infotech advisor.</p><p class="case-cta"><a class="link-cta inline-block py-2.5" href="https://www.infotech.com/request-a-demo" rel="noopener" target="_blank">Live page ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div><dl class="case-facts"><div><dt>Company</dt><dd>Infotech</dd></div><div><dt>Timeline</dt><dd>2023</dd></div><div><dt>Tools</dt><dd>Figma · Photoshop</dd></div>
 <div><dt>Code</dt><dd>Tailwind CSS</dd></div></dl></header><figure class="case-lead">
 <video aria-describedby="vid-schedule" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" poster="../images/demo-schedule-poster.webp" preload="none" src="../video/demo-schedule.mp4"></video>
-<figcaption class="mt-2" id="vid-schedule"><p class="text-sm text-muted">Prototype of the scheduling step: the visitor picks a day, then chooses from the available call times. If they press Next without choosing a day, the form asks them to select one. Video has no sound.</p></figcaption>
+<figcaption class="mt-2" id="vid-schedule"><p class="text-sm text-muted">Scheduling step prototype. No sound.</p></figcaption>
 </figure>
 
     <section aria-labelledby="s1" class="case-section"><h2 class="case-label" id="s1">My contribution</h2><div class="case-body">
@@ -53,7 +53,7 @@
 <h3 class="sub-title mb-2">Designed</h3>
 <ul class="list-disc pl-5 marker:text-accent">
 <li>Visual design of the full page</li>
-<li>Page UX: layout and content flow, from hero to testimonials and client logos</li>
+<li>Page layout and content flow</li>
 <li>Sign-up flow, designed with a UX designer</li>
 </ul>
 </div>
@@ -68,66 +68,34 @@
 
 </div></section>
 
-    <section aria-labelledby="s2" class="case-section"><h2 class="case-label" id="s2">Overview</h2><div class="case-body">
-<p>The page invites IT leaders to book a personalized demo. It pairs a short sign-up form with a four-step overview of how Infotech works, customer testimonials and client logos to build trust.</p>
-<p>It was part of a Marketing project to revamp the free trial experience for prospects.</p>
-</div></section>
 
-    <section aria-labelledby="s3" class="case-section"><h2 class="case-label" id="s3">The challenge</h2><div class="case-body">
-<ul class="list-disc pl-5 marker:text-accent">
-<li><strong class="text-ink">Goal:</strong> more prospects completing the free trial request.</li>
-<li><strong class="text-ink">Measure of success:</strong> more form submissions from the page.</li>
-<li><strong class="text-ink">Audience:</strong> prospects arriving from the website and marketing emails.</li>
-</ul>
-<h3 class="sub-title text-xl">The brief asked for</h3>
-<ul class="list-disc pl-5 marker:text-accent">
-<li>A light page with plenty of white space, no more than 2–4 scrolls long.</li>
-<li>Text no smaller than 12px.</li>
-<li>Labels above each field that stay visible while people type.</li>
-<li>A carousel of linked case studies on desktop, and a single case studies link on mobile.</li>
-</ul>
-</div></section>
 
     <section aria-labelledby="s4" class="case-section"><h2 class="case-label" id="s4">Exploring layouts</h2><div class="case-body">
 <figure>
 <a class="zoom" href="../images/demo-explorations.webp"><img alt="Figma canvas of landing page explorations: four early versions of the page, six layout options that vary the hero, the How we make IT work steps and the video placement, and the final design with a blue hero, testimonials, client logos and footer." class="w-full" height="1502" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/demo-explorations.webp" srcset="../images/demo-explorations-800.webp 800w, ../images/demo-explorations-1200.webp 1200w, ../images/demo-explorations.webp 1408w" width="1408"></a>
-<figcaption class="mt-2"><p class="text-sm text-muted">Layout explorations in Figma, from early versions through six options to the final design. Click to enlarge.</p></figcaption>
+<figcaption class="mt-2"><p class="text-sm text-muted">Layout explorations in Figma.</p></figcaption>
 </figure>
 </div></section>
 
     <section aria-labelledby="s5" class="case-section"><h2 class="case-label" id="s5">The sign-up flow</h2><div class="case-body">
 <h3 class="sub-title text-xl">Key decision: start with just an email</h3>
-<p>Showing the full form up front is a lot of details to ask for, and it puts people off before they&rsquo;ve started. After reviewing the existing process with the dev team, I made the first step a single field: a business email.</p>
-<p>The form service still needed every field, so instead of cutting any, I moved them to the next step. That evened out the effort across the flow, so no step feels like too much.</p>
-<h3 class="sub-title text-xl">Steps</h3>
-<ul class="list-disc pl-5 marker:text-accent">
-<li><strong class="text-ink">Email:</strong> one field to start.</li>
-<li><strong class="text-ink">Contact info:</strong> name, company, job title, job function, phone and email, to check or complete.</li>
-<li><strong class="text-ink">Schedule a call:</strong> pick a day, then a one-hour time slot.</li>
-<li><strong class="text-ink">Confirmation:</strong> the booked day and time, a reminder to check your inbox, and a Reschedule button.</li>
-</ul>
-<h3 class="sub-title text-xl">When something goes wrong</h3>
-<ul class="list-disc pl-5 marker:text-accent">
-<li><strong class="text-ink">Missing or invalid details:</strong> each field says what’s needed, and Next stays off until it’s fixed.</li>
-<li><strong class="text-ink">No day or time chosen:</strong> a prompt to pick one before continuing.</li>
-<li><strong class="text-ink">Scheduling down:</strong> an apology and a prompt to try again later.</li>
-</ul>
+<p>The full form up front put people off, so step one is a single business email field. The other fields moved to later steps to even out the effort.</p>
+<p>Email → contact info → pick a day and time → confirmation. Each field says what’s missing, and a clear message shows if scheduling is down.</p>
 <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
 <figure>
 <video aria-describedby="vid-validation" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-validation-poster.webp" preload="none" src="../video/demo-validation.mp4"></video>
-<figcaption class="mt-2" id="vid-validation"><p class="text-sm text-muted">Missing or invalid details: each field explains what’s needed, such as a 10-digit phone number or an email in the format thing@business.com. Video has no sound.</p></figcaption>
+<figcaption class="mt-2" id="vid-validation"><p class="text-sm text-muted">Field validation. No sound.</p></figcaption>
 </figure>
 <figure>
 <video aria-describedby="vid-error" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-error-poster.webp" preload="none" src="../video/demo-error.mp4"></video>
-<figcaption class="mt-2" id="vid-error"><p class="text-sm text-muted">Scheduling unavailable: if the booking system is down, the form apologizes and asks the visitor to try again later. Video has no sound.</p></figcaption>
+<figcaption class="mt-2" id="vid-error"><p class="text-sm text-muted">Scheduling unavailable. No sound.</p></figcaption>
 </figure>
 </div>
 </div></section>
 
     <section aria-labelledby="s6" class="case-section"><h2 class="case-label" id="s6">Result</h2><div class="case-body">
 <ul class="list-disc pl-5 marker:text-accent">
-<li>Form submissions from the page went up after launch.</li>
-<li>The page has since moved to Infotech&rsquo;s new branding, but the structure and flow I designed are still live.</li>
+<li>Since rebranded, but my structure and flow are still live.</li>
 </ul>
 
 </div></section>
