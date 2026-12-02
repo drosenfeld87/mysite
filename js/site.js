@@ -6,6 +6,7 @@
      4. Prototype videos
      5. Headline weight swap (home page)
      6. Y2K extras: sparkle trail, banner pause button
+     7. Contact form: "Sending…" state and a message if it fails
    ===================================================================== */
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -162,4 +163,45 @@ rememberedSwitch({
     pause.setAttribute("aria-pressed", String(!paused));
     pause.closest(".y2k-marquee").classList.toggle("paused", !paused);
   });
+})();
+
+/* 7. Contact form: sends in the background so the button can say "Sending…" straight away, then goes to
+   the thanks page. If FormSubmit fails or takes more than 20 seconds, it shows a message with a LinkedIn link
+   instead of leaving the visitor waiting. Without JavaScript the form still posts the normal way. */
+(() => {
+  const form = document.querySelector('form[action*="formsubmit.co"]');
+  if (!form || !window.fetch || !window.AbortController) return;
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector("[data-form-status]");
+  const buttonLabel = button.innerHTML;
+  const failMessage = 'Sorry, your message didn’t send. Please try again later, or ' +
+    '<a class="link-cta" href="https://www.linkedin.com/in/debbie-rosenfeld" target="_blank" rel="noopener">' +
+    'message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.';
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (form.elements._honey.value) return;  // a bot filled in the hidden spam trap
+    button.disabled = true;
+    button.textContent = "Sending…";
+    status.hidden = true;
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 20000);
+    try {
+      const response = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form), signal: timeout.signal,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
+      location.href = form.elements._next.value;
+    } catch {
+      status.innerHTML = failMessage;
+      status.hidden = false;
+      button.disabled = false;
+      button.innerHTML = buttonLabel;
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+  // Coming back with the browser's Back button can restore a disabled "Sending…" button: reset it
+  addEventListener("pageshow", () => { button.disabled = false; button.innerHTML = buttonLabel; });
 })();

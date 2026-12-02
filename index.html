@@ -6,13 +6,37 @@
   <title>Debbie Rosenfeld — Senior Product Designer &amp; Front-End Developer</title>
   <meta name="description" content="Debbie Rosenfeld is a senior product designer and front-end developer in Toronto.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="Debbie Rosenfeld — Senior Product Designer &amp; Front-End Developer">
   <meta property="og:description" content="Debbie Rosenfeld is a senior product designer and front-end developer in Toronto.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://debbierosenfeld.com/og-image.jpg">
+  <meta property="og:image" content="https://debbierosenfeld.com/og-dr.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Debbie Rosenfeld: Pixels in, code out.">
+  <meta property="og:image:alt" content="DR monogram for Debbie Rosenfeld">
+  <!-- Tells search engines who this site is about and which image to show -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Debbie Rosenfeld",
+    "url": "https://debbierosenfeld.com/",
+    "image": "https://debbierosenfeld.com/og-dr.jpg",
+    "jobTitle": "Senior Product Designer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Infotech"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Toronto",
+      "addressCountry": "CA"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/debbie-rosenfeld"
+    ]
+  }
+  </script>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +68,7 @@
         <span aria-hidden="true" data-weight="800">Pixels in, </span><span class="whitespace-nowrap text-accent" aria-hidden="true" data-weight="800">code out.</span>
       </h1>
       <div class="accent-rule mt-[clamp(16px,3vw,40px)] h-1.5 w-[min(28%,240px)] bg-accent" aria-hidden="true"></div>
-      <p class="mt-10 max-w-[30ch] text-lead">Toronto-based senior product designer who codes.<br>I design product experiences, then build them, down to the last class name.</p>
+      <p class="mt-10 max-w-[30ch] text-lead">Toronto-based senior product designer who codes.<br>I design product experiences and build them myself.</p>
       <div class="mt-9 flex flex-wrap gap-8">
         <a class="link-cta" href="#work">See selected work &darr;</a>
         <a class="link-cta" href="#contact">Get in touch &rarr;</a>
@@ -136,6 +160,7 @@
           <label class="meta mt-2" for="e-msg">Message</label>
           <textarea class="field" id="e-msg" name="message" rows="4" required></textarea>
           <button class="btn mt-4.5" type="submit">Send &rarr;</button>
+          <p class="meta mt-2" data-form-status role="status" hidden></p>
         </form>
       </div>
     </section>

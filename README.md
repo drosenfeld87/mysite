@@ -13,7 +13,9 @@ Signature: a Now / Y2K switch in the header that turns the site into a 2002 pers
 - `projects/`: one page per project: `cio-analytics.html`, `research-infographics.html`, `diagnostics.html`, `request-a-demo.html`
 - `thanks.html`: shown after the contact form is sent
 - `404.html`: the error page GitHub Pages shows for any address that doesn't exist
-- `favicon.svg`, `og-image.jpg`: the tab icon and the image shown when a link is shared
+- `favicon.svg`: the tab icon (the "d")
+- `og-dr.jpg`: the DR monogram shown when a link is shared and in search results; `apple-touch-icon.png`: the DR icon phones use. If you change the share image, give it a new file name so social sites don't keep showing the old one
+- `fonts/`: Barlow and Barlow Condensed, hosted here instead of Google Fonts (licence in `fonts/OFL.txt`)
 - `css/tailwind.css`: **the stylesheet you edit**: colours, fonts and type sizes (the `@theme` block), page defaults, and a few named components
 - `css/site.css`: built from `tailwind.css`; the pages load this file. Don't edit it by hand
 - `js/site.js`: sticky header, image viewer, prototype videos, the Now / Y2K switch
