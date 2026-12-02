@@ -61,9 +61,11 @@ Images are WebP. Most have three sizes: `name.webp` (full), `name-1200.webp` and
 in `srcset` so phones download a smaller file. To add an image, export the three sizes, then copy an existing `<img>` tag.
 
 ## Contact form
-Uses FormSubmit (formsubmit.co). `js/site.js` (section 7) shows a message under any field that needs fixing, changes the button to
-"Sending…", and shows a LinkedIn link if FormSubmit fails or takes more than 20 seconds. Without JavaScript the form posts normally. The form posts to FormSubmit's random alias for the inbox, so no email address
-appears in the page source. After sending, visitors land on `thanks.html` (the form's `_next` field).
+Uses Web3Forms (web3forms.com, free plan: 250 messages a month). The form posts to Web3Forms with the access key in a
+hidden field; the key only says which inbox to use, so it's fine in the page source. Manage it, or see messages, at web3forms.com.
+`js/site.js` (section 7) shows a message under any field that needs fixing, changes the button to "Sending…", and shows a
+LinkedIn link if Web3Forms fails or takes more than 20 seconds. Without JavaScript the form posts normally and Web3Forms
+sends visitors to `thanks.html` (the `redirect` field). The hidden `botcheck` box is a spam trap.
 
 ## Checks
 `tests/check_site.py` opens every page in a real browser, in both Now and Y2K modes at phone, tablet and desktop widths,

@@ -24,7 +24,7 @@
   }
   document.querySelectorAll("img").forEach(i => { if (!i.hasAttribute("alt") && !i.closest("dialog")) issues.push("img without alt: " + i.src.split("/").pop()); });
   document.querySelectorAll("button, a[href]").forEach(b => { if (b.closest("[hidden]")) return; const name = (b.getAttribute("aria-label") || b.textContent).trim(); if (!name && !b.querySelector("img[alt]:not([alt=''])")) issues.push("unnamed " + b.tagName + " " + (b.className || b.href)); });
-  document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(i => { if (i.name === "_honey") return; if (!i.labels?.length && !i.getAttribute("aria-label")) issues.push("unlabelled field " + i.name); });
+  document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(i => { if (i.name === "botcheck") return; if (!i.labels?.length && !i.getAttribute("aria-label")) issues.push("unlabelled field " + i.name); });
   let prev = 0; document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h => { const l = +h.tagName[1]; if (prev && l > prev + 1) issues.push(`heading jump h${prev} -> h${l}: ${h.textContent.trim().slice(0, 30)}`); prev = l; });
   if (document.querySelectorAll("h1").length !== 1) issues.push("h1 count " + document.querySelectorAll("h1").length);
   const ids = {}; document.querySelectorAll("[id]").forEach(e => ids[e.id] = (ids[e.id] || 0) + 1); Object.entries(ids).forEach(([k, v]) => v > 1 && issues.push("duplicate id " + k));

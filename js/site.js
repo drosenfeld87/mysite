@@ -167,10 +167,10 @@ rememberedSwitch({
 })();
 
 /* 7. Contact form: sends in the background so the button can say "Sending…" straight away, then goes to
-   the thanks page. If FormSubmit fails or takes more than 20 seconds, it shows a message with a LinkedIn link
+   the thanks page. If Web3Forms fails or takes more than 20 seconds, it shows a message with a LinkedIn link
    instead of leaving the visitor waiting. Without JavaScript the form still posts the normal way. */
 (() => {
-  const form = document.querySelector('form[action*="formsubmit.co"]');
+  const form = document.querySelector('form[action*="web3forms.com"]');
   if (!form || !window.fetch || !window.AbortController) return;  // older browsers: the browser's own checks and a normal post
   const button = form.querySelector('button[type="submit"]');
   const status = form.querySelector("[data-form-status]");
@@ -205,7 +205,7 @@ rememberedSwitch({
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (form.elements._honey.value) return;  // a bot filled in the hidden spam trap
+    if (form.elements.botcheck.checked) return;  // a bot ticked the hidden spam trap
     const invalid = fields.filter(field => !check(field));
     if (invalid.length) { invalid[0].focus(); return; }  // the screen reader reads its message via aria-describedby
     button.disabled = true;
@@ -214,12 +214,12 @@ rememberedSwitch({
     const timeout = new AbortController();
     const timer = setTimeout(() => timeout.abort(), 20000);
     try {
-      const response = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+      const response = await fetch(form.action, {
         method: "POST", headers: { Accept: "application/json" }, body: new FormData(form), signal: timeout.signal,
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
-      location.href = form.elements._next.value;
+      if (!response.ok || result.success !== true) throw new Error(result.body?.message || result.message || response.status);
+      location.href = form.elements.redirect.value;
     } catch {
       status.innerHTML = failMessage;
       status.hidden = false;

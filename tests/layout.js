@@ -9,7 +9,7 @@
     else if (el.scrollWidth > el.clientWidth + 2 && cs.overflowX !== "visible" && !["auto","scroll"].includes(cs.overflowX) && !el.matches(".y2k-marquee")) out.push(`clipped: <${el.tagName.toLowerCase()} class="${String(el.className).slice(0,40)}">`);
   }
   for (const el of document.querySelectorAll("a[href], button, input, textarea")) {
-    if (el.closest(".sr-only, [hidden]") || el.type === "hidden" || el.name === "_honey") continue;
+    if (el.closest(".sr-only, [hidden]") || el.type === "hidden" || el.name === "botcheck") continue;
     const r = el.getBoundingClientRect(); if (!r.width) continue;
     const inline = getComputedStyle(el).display === "inline" && el.closest("p, dd, li, figcaption");
     if (!inline && (r.width < 24 || r.height < 24)) out.push(`small target ${Math.round(r.width)}×${Math.round(r.height)}: "${(el.textContent || el.getAttribute('aria-label') || el.name).trim().slice(0,30)}"`);
