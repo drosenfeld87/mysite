@@ -44,9 +44,11 @@
   --color-ink: #F7E9F0;       /* main text */
   --color-muted: #C3A7B9;     /* secondary text (9.3:1 contrast on bg) */
   --color-line: #36153A;      /* dividers and borders */
-  --color-accent: #FF4D94;    /* hot raspberry: accent phrases, numbers, links */
+  --color-accent: #FF4D94;    /* hot raspberry: links, buttons and accent phrases (things you can click, plus a few highlights) */
   --color-accent-deep: #E0306F; /* deeper raspberry: end of the title hover gradient (4.7:1) */
-  --color-accent-2: #E7A6D8;  /* orchid: name label, role labels, About heading */
+  --color-accent-2: #E7A6D8;  /* orchid: labels and numbers (name label, role labels, section and list numbers) */
+  --color-focus: #F7E9F0;     /* keyboard focus rings: near-white, so they never look like a link or an error */
+  --color-error: #FFB547;     /* amber: form errors only */
 
   /* Fonts: font-display (condensed caps headlines), font-sans (body) */
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -95,9 +97,9 @@
   ::selection { background: var(--color-accent); color: var(--color-bg); }
 
   /* Visible keyboard focus everywhere */
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
   /* Chrome doesn't flag a tabbed-to video as :focus-visible, so give videos their own ring */
-  video:focus { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  video:focus { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
   /* Background: a magenta glow from below, a violet glow top left, a dark vignette, and still grain on top */
   body::before {
@@ -163,16 +165,16 @@
     @media (hover: hover) { &:hover { color: var(--color-accent); } }
   }
 
-  /* Contact form fields: just a bottom line, raspberry when focused */
+  /* Contact form fields: just a bottom line, near-white when focused, amber when something needs fixing */
   .field {
     background: transparent; color: var(--color-ink); padding: 10px 0; outline: none;
     border-bottom: 1px solid var(--color-muted);
-    &:focus { border-color: var(--color-accent); box-shadow: 0 1px 0 var(--color-accent); }
-    &[aria-invalid="true"] { border-bottom-width: 2px; border-color: var(--color-accent); }
+    &:focus { border-color: var(--color-focus); box-shadow: 0 1px 0 var(--color-focus); }
+    &[aria-invalid="true"] { border-bottom-width: 2px; border-color: var(--color-error); }
   }
 
   /* Message under a contact form field that needs fixing (js/site.js fills it in) */
-  .field-error { color: var(--color-accent); font-size: 15px; font-weight: 600; margin: 4px 0 6px; }
+  .field-error { color: var(--color-error); font-size: 16px; font-weight: 600; margin: 4px 0 6px; }
 
   /* Headline letters for the weight swap (js/site.js sets each one's width so the line never shifts) */
   .ch { display: inline-block; text-align: center; }
@@ -191,9 +193,9 @@
   .setlist { list-style: none; counter-reset: track; }
   .track {
     display: grid; grid-template-columns: 3rem minmax(0, auto) 1fr auto; align-items: baseline; gap: 12px 20px; padding: 36px 0;
-    &::before { counter-increment: track; content: counter(track, decimal-leading-zero); color: var(--color-accent); font-weight: 700; }
+    &::before { counter-increment: track; content: counter(track, decimal-leading-zero); color: var(--color-accent-2); font-weight: 700; }
     & .dots { border-bottom: 2px dotted color-mix(in srgb, var(--color-muted) 35%, transparent); translate: 0 -.4em; }
-    & .track-meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; color: var(--color-muted); font-size: 18px; font-weight: 300; }
+    & .track-meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; color: var(--color-muted); font-size: 18px; font-weight: 400; }
     & .track-meta .text-ink { font-weight: 600; }
     /* Title: a raspberry gradient (light to deep) sweeps in from the left on hover or keyboard focus.
        Two backgrounds clipped to the text: the gradient (grows from 0% wide) over plain ink. */
@@ -218,7 +220,7 @@
     padding-inline: var(--spacing-gutter);
     font-size: 18px;
     & :is(p, li) { max-width: 68ch; } /* comfortable reading width */
-    & :is(p, li):not(.text-sm) { font-weight: 300; } /* light body copy; small captions stay regular */
+
   }
   .page-title {
     font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .005em;
@@ -250,8 +252,8 @@
     @variant lg { & .case-label { grid-column: 1 / span 3; position: sticky; top: 110px; align-self: start; } & .case-body { grid-column: 4 / -1; } }
   }
   .case-label {
-    grid-column: 1 / -1; font: 700 clamp(1.35rem, 1.8vw, 1.6rem)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .04em;
-    &::before { content: counter(case, decimal-leading-zero); content: counter(case, decimal-leading-zero) / ""; display: block; margin-bottom: 8px; color: var(--color-accent); font: 600 14px/1 var(--font-sans); letter-spacing: .12em; }
+    grid-column: 1 / -1; font: 600 clamp(1.3rem, 1.7vw, 1.5rem)/1.2 var(--font-sans);
+    &::before { content: counter(case, decimal-leading-zero); content: counter(case, decimal-leading-zero) / ""; display: block; margin-bottom: 8px; color: var(--color-accent-2); font: 600 14px/1 var(--font-sans); letter-spacing: .12em; }
   }
   .case-body {
     grid-column: 1 / -1; font-size: 19px; line-height: 1.75;
@@ -267,8 +269,8 @@
   /* Screenshots and videos sit in a soft dark frame instead of glaring straight off the background */
   .case :is(a.zoom, video) { padding: clamp(8px, 1.1vw, 14px); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; }
   .case a.zoom img { border-radius: 6px; }
-  .case :is(figcaption, figure p.text-sm) { margin-top: 16px; font-size: 15px; line-height: 1.6; }
-  .case-note { margin-top: clamp(72px, 9vw, 120px); color: var(--color-muted); font-size: 15px; }
+  .case :is(figcaption, figure p.text-sm) { margin-top: 16px; font-size: 16px; line-height: 1.6; }
+  .case-note { margin-top: clamp(72px, 9vw, 120px); color: var(--color-muted); font-size: 16px; }
   .case-next {
     display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(96px, 12vw, 176px); border-top: 1px solid var(--color-line);
     & a { display: grid; gap: 10px; padding: 40px 0 16px; }
@@ -290,7 +292,8 @@
     @variant lg { right: 28px; bottom: 28px; }
   }
 
-  .sub-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  /* Smaller headings (h3): Barlow semibold in sentence case. Condensed caps are kept for the big headlines. */
+  .sub-title { font-family: var(--font-sans); font-weight: 600; line-height: 1.3; }
 
   /* Image viewer. js/site.js builds it; links with class="zoom" open it.
      .lb-tall = a full-page screenshot, shown at readable size and scrollable. */
@@ -345,6 +348,7 @@
 .y2k-only { display: none; }
 html.y2k .accent-rule { display: none; }
 
+html.y2k :focus-visible, html.y2k video:focus { outline-color: #000; }
 html.y2k {
   --win: #C9C0CF; --win-light: #FFFFFF; --win-shadow: #857A8E; --win-dark: #000000;
   --bevel-out: inset -1px -1px var(--win-dark), inset 1px 1px var(--win-light), inset -2px -2px var(--win-shadow), inset 2px 2px #E5DEEA;
