@@ -21,3 +21,28 @@ jobs:
           playwright install --with-deps chromium
       - name: Check every page (layout, accessibility, script errors, missing files)
         run: python tests/check_site.py
+
+  css:
+    # site.css is built from tailwind.css. This fails if someone edited one without rebuilding the other.
+    # Fix: run `npm run build` and commit. The correctly built file is attached to the failed run as "built-site-css".
+    name: site.css is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Rebuild site.css and compare
+        run: |
+          npx tailwindcss -i css/tailwind.css -o "$RUNNER_TEMP/site.css" --minify
+          if ! cmp -s css/site.css "$RUNNER_TEMP/site.css"; then
+            echo "::error file=css/site.css::site.css is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-site-css
+          path: ${{ runner.temp }}/site.css
+

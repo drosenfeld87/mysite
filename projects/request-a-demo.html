@@ -14,9 +14,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Debbie Rosenfeld: Pixels in, code out.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;800&amp;family=Barlow:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=1796248538">
 </head>
 <body>
@@ -36,71 +35,106 @@
 </div>
 </header>
 <main class="page case pt-12 pb-16" data-window="request_a_demo.html" id="main">
-
-
-
-
-
-<header class="case-hero"><div class="case-hero-text"><a class="link-cta inline-block text-[15px]" href="../index.html#work">← Back to projects</a><h1 class="page-title">Request a Demo</h1><div aria-hidden="true" class="accent-rule h-1.5 w-[min(28%,180px)] bg-accent"></div><p class="text-lead max-w-[36ch]">Lead-generation landing page and sign-up flow for booking a personalized demo with an Infotech advisor.</p><p class="case-cta"><a class="link-cta inline-block py-2.5" href="https://www.infotech.com/request-a-demo" rel="noopener" target="_blank">Live page ↗<span class="sr-only"> (opens in a new tab)</span></a></p></div><dl class="case-facts"><div><dt>Company</dt><dd>Infotech</dd></div><div><dt>Timeline</dt><dd>2023</dd></div><div><dt>Tools</dt><dd>Figma · Photoshop</dd></div>
-<div><dt>Code</dt><dd>Tailwind CSS</dd></div></dl></header><figure class="case-lead">
-<video aria-describedby="vid-schedule" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" poster="../images/demo-schedule-poster.webp" preload="none" src="../video/demo-schedule.mp4"></video>
-<figcaption class="mt-2" id="vid-schedule"><p class="text-sm text-muted">Scheduling step prototype. No sound.</p></figcaption>
-</figure>
-
-    <section aria-labelledby="s1" class="case-section"><h2 class="case-label" id="s1">My contribution</h2><div class="case-body">
-<div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
-<div>
-<h3 class="sub-title mb-2">Designed</h3>
-<ul class="list-disc pl-5 marker:text-accent">
-<li>Visual design of the full page</li>
-<li>Page layout and content flow</li>
-<li>Sign-up flow, designed with a UX designer</li>
-</ul>
-</div>
-<div>
-<h3 class="sub-title mb-2">Coded</h3>
-<ul class="list-disc pl-5 marker:text-accent">
-<li>Front end of the page</li>
-<li>Multi-step sign-up form</li>
-</ul>
-</div>
-</div>
-
-</div></section>
-
-
-
-    <section aria-labelledby="s4" class="case-section"><h2 class="case-label" id="s4">Exploring layouts</h2><div class="case-body">
-<figure>
-<a class="zoom" href="../images/demo-explorations.webp"><img alt="Figma canvas of landing page explorations: four early versions of the page, six layout options that vary the hero, the How we make IT work steps and the video placement, and the final design with a blue hero, testimonials, client logos and footer." class="w-full" height="1502" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/demo-explorations.webp" srcset="../images/demo-explorations-800.webp 800w, ../images/demo-explorations-1200.webp 1200w, ../images/demo-explorations.webp 1408w" width="1408"></a>
-<figcaption class="mt-2"><p class="text-sm text-muted">Layout explorations in Figma.</p></figcaption>
-</figure>
-</div></section>
-
-    <section aria-labelledby="s5" class="case-section"><h2 class="case-label" id="s5">The sign-up flow</h2><div class="case-body">
-<h3 class="sub-title text-xl">Key decision: start with just an email</h3>
-<p>The full form up front put people off, so step one is a single business email field. The other fields moved to later steps to even out the effort.</p>
-<p>Email → contact info → pick a day and time → confirmation. Each field says what’s missing, and a clear message shows if scheduling is down.</p>
-<div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
-<figure>
-<video aria-describedby="vid-validation" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-validation-poster.webp" preload="none" src="../video/demo-validation.mp4"></video>
-<figcaption class="mt-2" id="vid-validation"><p class="text-sm text-muted">Field validation. No sound.</p></figcaption>
-</figure>
-<figure>
-<video aria-describedby="vid-error" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-error-poster.webp" preload="none" src="../video/demo-error.mp4"></video>
-<figcaption class="mt-2" id="vid-error"><p class="text-sm text-muted">Scheduling unavailable. No sound.</p></figcaption>
-</figure>
-</div>
-</div></section>
-
-    <section aria-labelledby="s6" class="case-section"><h2 class="case-label" id="s6">Result</h2><div class="case-body">
-<ul class="list-disc pl-5 marker:text-accent">
-<li>Since rebranded, but my structure and flow are still live.</li>
-</ul>
-
-</div></section>
-
-    <nav aria-label="More projects" class="case-next"><a class="prev" href="diagnostics.html"><span class="lbl">Previous project</span><span class="ttl"><span aria-hidden="true">← </span>Diagnostics</span></a></nav></main>
+  <header class="case-hero">
+    <div class="case-hero-text">
+      <a class="link-cta inline-block text-[15px]" href="../index.html#work">← Back to projects</a>
+      <h1 class="page-title">Request a Demo</h1>
+      <div aria-hidden="true" class="accent-rule h-1.5 w-[min(28%,180px)] bg-accent"></div>
+      <p class="text-lead max-w-[36ch]">Lead-generation landing page and sign-up flow for booking a personalized demo with an Infotech advisor.</p>
+      <p class="case-cta"><a class="link-cta inline-block py-2.5" href="https://www.infotech.com/request-a-demo" rel="noopener" target="_blank">Live page ↗<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+    <dl class="case-facts">
+      <div>
+        <dt>Company</dt>
+        <dd>Infotech</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>2023</dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>Figma · Photoshop</dd>
+      </div>
+      <div>
+        <dt>Code</dt>
+        <dd>Tailwind CSS</dd>
+      </div>
+    </dl>
+  </header>
+  <figure class="case-lead">
+    <video aria-describedby="vid-schedule" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" poster="../images/demo-schedule-poster.webp" preload="none" src="../video/demo-schedule.mp4"></video>
+    <figcaption class="mt-2" id="vid-schedule">
+      <p class="text-sm text-muted">Scheduling step prototype. No sound.</p>
+    </figcaption>
+  </figure>
+  <section aria-labelledby="s1" class="case-section">
+    <h2 class="case-label" id="s1">My contribution</h2>
+    <div class="case-body">
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <div>
+          <h3 class="sub-title mb-2">Designed</h3>
+          <ul class="list-disc pl-5 marker:text-accent">
+            <li>Visual design of the full page</li>
+            <li>Page layout and content flow</li>
+            <li>Sign-up flow, designed with a UX designer</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-title mb-2">Coded</h3>
+          <ul class="list-disc pl-5 marker:text-accent">
+            <li>Front end of the page</li>
+            <li>Multi-step sign-up form</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="s4" class="case-section">
+    <h2 class="case-label" id="s4">Exploring layouts</h2>
+    <div class="case-body">
+      <figure>
+        <a class="zoom" href="../images/demo-explorations.webp"><img alt="Figma canvas of landing page explorations: four early versions of the page, six layout options that vary the hero, the How we make IT work steps and the video placement, and the final design with a blue hero, testimonials, client logos and footer." class="w-full" height="1502" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/demo-explorations.webp" srcset="../images/demo-explorations-800.webp 800w, ../images/demo-explorations-1200.webp 1200w, ../images/demo-explorations.webp 1408w" width="1408"></a>
+        <figcaption class="mt-2">
+          <p class="text-sm text-muted">Layout explorations in Figma.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="s5" class="case-section">
+    <h2 class="case-label" id="s5">The sign-up flow</h2>
+    <div class="case-body">
+      <h3 class="sub-title text-xl">Key decision: start with just an email</h3>
+      <p>The full form up front put people off, so step one is a single business email field. The other fields moved to later steps to even out the effort.</p>
+      <p>Email → contact info → pick a day and time → confirmation. Each field says what’s missing, and a clear message shows if scheduling is down.</p>
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <figure>
+          <video aria-describedby="vid-validation" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-validation-poster.webp" preload="none" src="../video/demo-validation.mp4"></video>
+          <figcaption class="mt-2" id="vid-validation">
+            <p class="text-sm text-muted">Field validation. No sound.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <video aria-describedby="vid-error" class="w-full" controls="" data-autoplay="" loop="" muted="" playsinline="" data-poster="../images/demo-error-poster.webp" preload="none" src="../video/demo-error.mp4"></video>
+          <figcaption class="mt-2" id="vid-error">
+            <p class="text-sm text-muted">Scheduling unavailable. No sound.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="s6" class="case-section">
+    <h2 class="case-label" id="s6">Result</h2>
+    <div class="case-body">
+      <ul class="list-disc pl-5 marker:text-accent">
+        <li>Since rebranded, but my structure and flow are still live.</li>
+      </ul>
+    </div>
+  </section>
+  <nav aria-label="More projects" class="case-next">
+    <a class="prev" href="diagnostics.html"><span class="lbl">Previous project</span><span class="ttl"><span aria-hidden="true">← </span>Diagnostics</span></a>
+  </nav>
+</main>
 <footer class="mt-section flex justify-between gap-6 border-t border-line px-gutter pt-4.5 pb-7 max-lg:flex-col">
 <span class="meta">© 2026 Debbie Rosenfeld</span>
 <span class="meta">Designed &amp; built by me</span>

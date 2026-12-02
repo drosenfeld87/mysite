@@ -14,9 +14,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Debbie Rosenfeld: Pixels in, code out.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;800&amp;family=Barlow:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=1796248538">
 </head>
 <body>
@@ -36,77 +35,124 @@
 </div>
 </header>
 <main class="page case pt-12 pb-16" data-window="cio_analytics.html" id="main">
-<header class="case-hero"><div class="case-hero-text"><a class="link-cta inline-block text-[15px]" href="../index.html#work">← Back to projects</a><h1 class="page-title">CIO Analytics</h1><div aria-hidden="true" class="accent-rule h-1.5 w-[min(28%,180px)] bg-accent"></div><p class="text-lead max-w-[36ch]">Infotech’s platform for running the IT department from a single view: data, insights, benchmarks and advice in one place.</p><p class="case-cta"><a class="link-cta inline-block py-2.5" href="https://www.infotech.com/cio-analytics" rel="noopener" target="_blank">Marketing page ↗<span class="sr-only"> (opens in a new tab)</span></a> <span class="ml-2 text-[15px] text-muted">I coded this page; the Infotech design team designed it.</span></p></div><dl class="case-facts"><div><dt>Role</dt><dd>Product design &amp; front-end development</dd></div><div><dt>Team</dt><dd>Back-end developers &amp; data engineers</dd></div><div><dt>Company</dt><dd>Infotech</dd></div><div><dt>Timeline</dt><dd>2025–now</dd></div><div><dt>Tools</dt><dd>Figma · Rails · Tailwind CSS · Highcharts</dd></div></dl></header>
-<section aria-labelledby="s-designed" class="case-section"><h2 class="case-label" id="s-designed">What I did</h2><div class="case-body">
-<ul class="list-disc pl-5 marker:text-accent">
-<li><strong class="text-ink">Designed:</strong> the app-wide Key Insights component, design system updates for the new brand, charts and tables, a save-syncing flow, the monthly summary email, and WCAG 2.2 AA login and error pages.</li>
-<li><strong class="text-ink">Coded:</strong> the front end, Highcharts dashboards and a pinned section nav. Also helped ship the Infotech rebrand across a 20-year-old legacy site.</li>
-</ul>
-</div></section>
-<section aria-labelledby="s4" class="case-section"><h2 class="case-label" id="s4">Process &amp; key decisions</h2><div class="case-body">
-<h3 class="sub-title text-xl">Key Insights component</h3>
-
-<p>Gave the Insights column one consistent hierarchy across the app: clearer titles, charts inside insights, standard subsections and AI icons. I built it and rolled it out to every Insights panel.</p>
-
-<div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
-<figure class="m-0">
-<a class="zoom" href="../images/cio-insight-metrics.webp"><img alt="Key Insights panel, full version: a highlighted key insight about rising incidents, a strategic priority, a What’s working card in green, an Areas for improvement card in orange, and an AI recommendation." class="w-full" height="1025" loading="lazy" src="../images/cio-insight-metrics.webp" width="540"></a>
-<figcaption class="text-sm text-muted mt-2">Full version.</figcaption>
-</figure>
-<figure class="m-0">
-<a class="zoom" href="../images/cio-insight-satisfaction.webp"><img alt="Key Insights panel, detail version: a key insight about low survey coverage, followed by response coverage and score distribution sections with recommended actions, and an AI recommendation." class="w-full" height="960" loading="lazy" src="../images/cio-insight-satisfaction.webp" width="490"></a>
-<figcaption class="text-sm text-muted mt-2">Detail version, with supporting findings.</figcaption>
-</figure>
-</div>
-<h3 class="sub-title text-xl">Metrics drilldown views</h3>
-<p>Redesigned the Service Desk Metrics page so each metric opens into a drilldown: a 12-month trend, the monthly values, and what to do next.</p>
-<div class="grid md:grid-cols-2 gap-x-8 gap-y-12">
-<div>
-<a class="zoom" href="../images/cio-metrics-current.webp"><img alt="Current Service Desk Metrics and KPI page: a colourful header showing ten metrics flowing into four categories, an overview of all metrics, then a section for each category with its metric cards and a Data Analysis panel." class="w-full" height="1320" loading="lazy" sizes="(min-width: 768px) 460px, 100vw" src="../images/cio-metrics-current-thumb.webp" srcset="../images/cio-metrics-current-thumb-800.webp 800w, ../images/cio-metrics-current-thumb.webp 1200w" width="1200"></a>
-<p class="text-sm text-muted mt-2"><strong class="text-ink">Current.</strong> Metrics and AI analysis only.</p>
-</div>
-<div>
-<a class="zoom" href="../images/cio-metrics-redesign.webp"><img alt="Improved Service Desk Metrics and KPI page: the same header and overview, with each category now showing a selected metric&apos;s trend chart, a table of monthly values, and analysis panels for what&apos;s working, areas for improvement and an AI recommendation." class="w-full" height="903" loading="lazy" sizes="(min-width: 768px) 460px, 100vw" src="../images/cio-metrics-redesign-thumb.webp" width="821"></a>
-<p class="text-sm text-muted mt-2"><strong class="text-ink">Improved.</strong> Every metric opens into a drilldown.</p>
-</div>
-</div>
-<figure>
-<a class="zoom" href="../images/cio-drilldown-preview.webp"><img alt="Drilldown view for Customer Satisfaction: the selected metric, 4.8 out of 5, on the left; a 12-month KPI trend chart and a table of monthly scores on the right; below, Data Analysis panels for what&apos;s working, areas for improvement, and an AI recommendation." class="w-full" height="858" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-drilldown-preview.webp" srcset="../images/cio-drilldown-preview-800.webp 800w, ../images/cio-drilldown-preview-1200.webp 1200w, ../images/cio-drilldown-preview.webp 1595w" width="1595"></a>
-<figcaption class="text-sm text-muted mt-2">A drilldown up close.</figcaption>
-</figure>
-<h3 class="sub-title text-xl">Save-syncing flow</h3>
-<p>A second save during a sync could overwrite the first. The status now sits beside Save, unsaved changes are never dropped without asking, and a delay looks different from a failure.</p>
-<h3 class="sub-title text-xl">Login &amp; error pages</h3>
-<p>Explored many sign-in directions, carried through to the error pages. All text sits on a solid card so contrast holds.</p>
-<figure>
-<a class="zoom" href="../images/cio-login.webp"><img alt="CIO Analytics sign-in page: a split layout with the Infotech and CIO Analytics logos and the line AI-Driven Insights to Optimize Your Service Desk Performance over glossy purple glass shapes on the left, and a white panel on the right reading Welcome to CIO Analytics with an email field and a Sign In button." class="w-full" height="900" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-login.webp" srcset="../images/cio-login-800.webp 800w, ../images/cio-login-1200.webp 1200w, ../images/cio-login.webp 1600w" width="1600"></a>
-<figcaption><p class="text-sm text-muted mt-2">The final sign-in page.</p></figcaption>
-</figure>
-<figure>
-<a class="zoom" href="../images/cio-login-explorations.webp"><img alt="Figma canvas of rough work: ten sign-in page explorations in purple, from split layouts and centred cards to full-bleed backgrounds with glowing horizons, hexagons and light trails, beside two rounds of 404 Page Not Found designs on light and dark purple backgrounds." class="w-full" height="1412" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-login-explorations.webp" srcset="../images/cio-login-explorations-800.webp 800w, ../images/cio-login-explorations-1200.webp 1200w, ../images/cio-login-explorations.webp 2090w" width="2090"></a>
-<figcaption><p class="text-sm text-muted mt-2">Sign-in and 404 explorations in Figma.</p></figcaption>
-</figure>
-</div></section>
-<section aria-labelledby="s5" class="case-section"><h2 class="case-label" id="s5">More screens</h2><div class="case-body">
-<div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
-<figure class="m-0">
-<a class="zoom" href="../images/cio-full-executive-summary.webp"><img alt="Executive Summary screen: an overall health score gauge reading 88.7, category scores, and a table of twelve weighted metrics with month-over-month changes." class="w-full" height="1068" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-exec-health.webp" srcset="../images/cio-exec-health-800.webp 800w, ../images/cio-exec-health-1200.webp 1200w, ../images/cio-exec-health.webp 1547w" width="1547"></a>
-<figcaption class="text-sm text-muted mt-2">Executive Summary.</figcaption>
-</figure>
-<figure class="m-0">
-<a class="zoom" href="../images/cio-exec-treemap.webp"><img alt="Ticket Volume Overview: a treemap of ticket categories, with Customer Relationship the largest block at 37 percent, next to a key insight panel." class="w-full" height="1158" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-exec-treemap.webp" srcset="../images/cio-exec-treemap-800.webp 800w, ../images/cio-exec-treemap-1200.webp 1200w, ../images/cio-exec-treemap.webp 1547w" width="1547"></a>
-<figcaption class="text-sm text-muted mt-2">Ticket volume treemap.</figcaption>
-</figure>
-<figure>
-<a class="zoom" href="../images/cio-drilldown.webp"><img alt="Customer Satisfaction drilldown: an overall performance gauge reading 88.7, Excellent, above a Key Insight and four category score cards on the left; on the right, a 5-month line chart of three customer satisfaction metrics, two metric tables with definitions, scoring rules and thresholds, and two AI insight panels." class="w-full" height="1255" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-drilldown.webp" srcset="../images/cio-drilldown-800.webp 800w, ../images/cio-drilldown-1200.webp 1200w, ../images/cio-drilldown.webp 1600w" width="1600"></a>
-<figcaption class="text-sm text-muted mt-2">A metric drilldown with scoring definitions.</figcaption>
-</figure>
-</div>
-</div></section>
-<section aria-labelledby="s6" class="case-section"><h2 class="case-label" id="s6">Result</h2><div class="case-body">
-<p>Beta at Infotech LIVE in June 2026; launched worldwide that October with three modules. Now used by clients in the US, Canada and Europe.</p>
-</div></section>
-<nav aria-label="More projects" class="case-next"><a class="next" href="research-infographics.html"><span class="lbl">Next project</span><span class="ttl">Research Infographics<span aria-hidden="true"> →</span></span></a></nav></main>
+  <header class="case-hero">
+    <div class="case-hero-text">
+      <a class="link-cta inline-block text-[15px]" href="../index.html#work">← Back to projects</a>
+      <h1 class="page-title">CIO Analytics</h1>
+      <div aria-hidden="true" class="accent-rule h-1.5 w-[min(28%,180px)] bg-accent"></div>
+      <p class="text-lead max-w-[36ch]">Infotech’s platform for running the IT department from a single view: data, insights, benchmarks and advice in one place.</p>
+      <p class="case-cta"><a class="link-cta inline-block py-2.5" href="https://www.infotech.com/cio-analytics" rel="noopener" target="_blank">Marketing page ↗<span class="sr-only"> (opens in a new tab)</span></a> <span class="ml-2 text-[15px] text-muted">I coded this page; the Infotech design team designed it.</span></p>
+    </div>
+    <dl class="case-facts">
+      <div>
+        <dt>Role</dt>
+        <dd>Product design &amp; front-end development</dd>
+      </div>
+      <div>
+        <dt>Team</dt>
+        <dd>Back-end developers &amp; data engineers</dd>
+      </div>
+      <div>
+        <dt>Company</dt>
+        <dd>Infotech</dd>
+      </div>
+      <div>
+        <dt>Timeline</dt>
+        <dd>2025–now</dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>Figma · Rails · Tailwind CSS · Highcharts</dd>
+      </div>
+    </dl>
+  </header>
+  <section aria-labelledby="s-designed" class="case-section">
+    <h2 class="case-label" id="s-designed">What I did</h2>
+    <div class="case-body">
+      <ul class="list-disc pl-5 marker:text-accent">
+        <li><strong class="text-ink">Designed:</strong> the app-wide Key Insights component, design system updates for the new brand, charts and tables, a save-syncing flow, the monthly summary email, and WCAG 2.2 AA login and error pages.</li>
+        <li><strong class="text-ink">Coded:</strong> the front end, Highcharts dashboards and a pinned section nav. Also helped ship the Infotech rebrand across a 20-year-old legacy site.</li>
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="s4" class="case-section">
+    <h2 class="case-label" id="s4">Process &amp; key decisions</h2>
+    <div class="case-body">
+      <h3 class="sub-title text-xl">Key Insights component</h3>
+      <p>Gave the Insights column one consistent hierarchy across the app: clearer titles, charts inside insights, standard subsections and AI icons. I built it and rolled it out to every Insights panel.</p>
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <figure class="m-0">
+          <a class="zoom" href="../images/cio-insight-metrics.webp"><img alt="Key Insights panel, full version: a highlighted key insight about rising incidents, a strategic priority, a What’s working card in green, an Areas for improvement card in orange, and an AI recommendation." class="w-full" height="1025" loading="lazy" src="../images/cio-insight-metrics.webp" width="540"></a>
+          <figcaption class="text-sm text-muted mt-2">Full version.</figcaption>
+        </figure>
+        <figure class="m-0">
+          <a class="zoom" href="../images/cio-insight-satisfaction.webp"><img alt="Key Insights panel, detail version: a key insight about low survey coverage, followed by response coverage and score distribution sections with recommended actions, and an AI recommendation." class="w-full" height="960" loading="lazy" src="../images/cio-insight-satisfaction.webp" width="490"></a>
+          <figcaption class="text-sm text-muted mt-2">Detail version, with supporting findings.</figcaption>
+        </figure>
+      </div>
+      <h3 class="sub-title text-xl">Metrics drilldown views</h3>
+      <p>Redesigned the Service Desk Metrics page so each metric opens into a drilldown: a 12-month trend, the monthly values, and what to do next.</p>
+      <div class="grid md:grid-cols-2 gap-x-8 gap-y-12">
+        <div>
+          <a class="zoom" href="../images/cio-metrics-current.webp"><img alt="Current Service Desk Metrics and KPI page: a colourful header showing ten metrics flowing into four categories, an overview of all metrics, then a section for each category with its metric cards and a Data Analysis panel." class="w-full" height="1320" loading="lazy" sizes="(min-width: 768px) 460px, 100vw" src="../images/cio-metrics-current-thumb.webp" srcset="../images/cio-metrics-current-thumb-800.webp 800w, ../images/cio-metrics-current-thumb.webp 1200w" width="1200"></a>
+          <p class="text-sm text-muted mt-2"><strong class="text-ink">Current.</strong> Metrics and AI analysis only.</p>
+        </div>
+        <div>
+          <a class="zoom" href="../images/cio-metrics-redesign.webp"><img alt="Improved Service Desk Metrics and KPI page: the same header and overview, with each category now showing a selected metric&apos;s trend chart, a table of monthly values, and analysis panels for what&apos;s working, areas for improvement and an AI recommendation." class="w-full" height="903" loading="lazy" sizes="(min-width: 768px) 460px, 100vw" src="../images/cio-metrics-redesign-thumb.webp" width="821"></a>
+          <p class="text-sm text-muted mt-2"><strong class="text-ink">Improved.</strong> Every metric opens into a drilldown.</p>
+        </div>
+      </div>
+      <figure>
+        <a class="zoom" href="../images/cio-drilldown-preview.webp"><img alt="Drilldown view for Customer Satisfaction: the selected metric, 4.8 out of 5, on the left; a 12-month KPI trend chart and a table of monthly scores on the right; below, Data Analysis panels for what&apos;s working, areas for improvement, and an AI recommendation." class="w-full" height="858" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-drilldown-preview.webp" srcset="../images/cio-drilldown-preview-800.webp 800w, ../images/cio-drilldown-preview-1200.webp 1200w, ../images/cio-drilldown-preview.webp 1595w" width="1595"></a>
+        <figcaption class="text-sm text-muted mt-2">A drilldown up close.</figcaption>
+      </figure>
+      <h3 class="sub-title text-xl">Save-syncing flow</h3>
+      <p>A second save during a sync could overwrite the first. The status now sits beside Save, unsaved changes are never dropped without asking, and a delay looks different from a failure.</p>
+      <h3 class="sub-title text-xl">Login &amp; error pages</h3>
+      <p>Explored many sign-in directions, carried through to the error pages. All text sits on a solid card so contrast holds.</p>
+      <figure>
+        <a class="zoom" href="../images/cio-login.webp"><img alt="CIO Analytics sign-in page: a split layout with the Infotech and CIO Analytics logos and the line AI-Driven Insights to Optimize Your Service Desk Performance over glossy purple glass shapes on the left, and a white panel on the right reading Welcome to CIO Analytics with an email field and a Sign In button." class="w-full" height="900" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-login.webp" srcset="../images/cio-login-800.webp 800w, ../images/cio-login-1200.webp 1200w, ../images/cio-login.webp 1600w" width="1600"></a>
+        <figcaption>
+          <p class="text-sm text-muted mt-2">The final sign-in page.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="../images/cio-login-explorations.webp"><img alt="Figma canvas of rough work: ten sign-in page explorations in purple, from split layouts and centred cards to full-bleed backgrounds with glowing horizons, hexagons and light trails, beside two rounds of 404 Page Not Found designs on light and dark purple backgrounds." class="w-full" height="1412" loading="lazy" sizes="(min-width: 1040px) 960px, 100vw" src="../images/cio-login-explorations.webp" srcset="../images/cio-login-explorations-800.webp 800w, ../images/cio-login-explorations-1200.webp 1200w, ../images/cio-login-explorations.webp 2090w" width="2090"></a>
+        <figcaption>
+          <p class="text-sm text-muted mt-2">Sign-in and 404 explorations in Figma.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="s5" class="case-section">
+    <h2 class="case-label" id="s5">More screens</h2>
+    <div class="case-body">
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
+        <figure class="m-0">
+          <a class="zoom" href="../images/cio-full-executive-summary.webp"><img alt="Executive Summary screen: an overall health score gauge reading 88.7, category scores, and a table of twelve weighted metrics with month-over-month changes." class="w-full" height="1068" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-exec-health.webp" srcset="../images/cio-exec-health-800.webp 800w, ../images/cio-exec-health-1200.webp 1200w, ../images/cio-exec-health.webp 1547w" width="1547"></a>
+          <figcaption class="text-sm text-muted mt-2">Executive Summary.</figcaption>
+        </figure>
+        <figure class="m-0">
+          <a class="zoom" href="../images/cio-exec-treemap.webp"><img alt="Ticket Volume Overview: a treemap of ticket categories, with Customer Relationship the largest block at 37 percent, next to a key insight panel." class="w-full" height="1158" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-exec-treemap.webp" srcset="../images/cio-exec-treemap-800.webp 800w, ../images/cio-exec-treemap-1200.webp 1200w, ../images/cio-exec-treemap.webp 1547w" width="1547"></a>
+          <figcaption class="text-sm text-muted mt-2">Ticket volume treemap.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="../images/cio-drilldown.webp"><img alt="Customer Satisfaction drilldown: an overall performance gauge reading 88.7, Excellent, above a Key Insight and four category score cards on the left; on the right, a 5-month line chart of three customer satisfaction metrics, two metric tables with definitions, scoring rules and thresholds, and two AI insight panels." class="w-full" height="1255" loading="lazy" sizes="(min-width: 1040px) 460px, (min-width: 768px) 45vw, 100vw" src="../images/cio-drilldown.webp" srcset="../images/cio-drilldown-800.webp 800w, ../images/cio-drilldown-1200.webp 1200w, ../images/cio-drilldown.webp 1600w" width="1600"></a>
+          <figcaption class="text-sm text-muted mt-2">A metric drilldown with scoring definitions.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="s6" class="case-section">
+    <h2 class="case-label" id="s6">Result</h2>
+    <div class="case-body">
+      <p>Beta at Infotech LIVE in June 2026; launched worldwide that October with three modules. Now used by clients in the US, Canada and Europe.</p>
+    </div>
+  </section>
+  <nav aria-label="More projects" class="case-next">
+    <a class="next" href="research-infographics.html"><span class="lbl">Next project</span><span class="ttl">Research Infographics<span aria-hidden="true"> →</span></span></a>
+  </nav>
+</main>
 <footer class="mt-section flex justify-between gap-6 border-t border-line px-gutter pt-4.5 pb-7 max-lg:flex-col">
 <span class="meta">© 2026 Debbie Rosenfeld</span>
 <span class="meta">Designed &amp; built by me</span>
