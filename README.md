@@ -4,9 +4,15 @@ Personal portfolio site. Plain HTML styled with Tailwind CSS v4, hosted on GitHu
 
 ## Design
 Dark, type-led direction ("Nocturne"): almost-black plum background with magenta and violet glows, a vignette and still grain.
-Barlow Condensed in caps for headlines, Barlow (light) for body text. Hot raspberry (#FF4D94) for accent phrases, numbers
-and links; orchid (#E7A6D8) for the name label, role labels and the About heading. Projects are listed as a numbered set list.
-Signature: a Now / Y2K switch in the header that turns the site into a 2002 personal homepage.
+Barlow Condensed in caps for the big headlines (hero, page titles, project names, contact heading); Barlow semibold in
+sentence case for smaller headings; Barlow regular for body text. Projects are listed as a numbered set list with a
+contact sheet of thumbnails. Signature: a Now / Y2K switch in the header that turns the site into a 2002 personal homepage.
+
+Each colour has one job:
+- Raspberry (#FF4D94): links, buttons, the active switch, and a few accent words and lines
+- Orchid (#E7A6D8): labels and numbers (name label, role labels, section and list numbers, list bullets)
+- Near-white (#F7E9F0): keyboard focus rings (black in Y2K mode)
+- Amber (#FFB547): form errors only
 
 ## Structure
 - `index.html`: home page (work, about, contact)
@@ -18,7 +24,7 @@ Signature: a Now / Y2K switch in the header that turns the site into a 2002 pers
 - `fonts/`: Barlow and Barlow Condensed, hosted here instead of Google Fonts (licence in `fonts/OFL.txt`)
 - `css/tailwind.css`: **the stylesheet you edit**: colours, fonts and type sizes (the `@theme` block), page defaults, and a few named components
 - `css/site.css`: built from `tailwind.css`; the pages load this file. Don't edit it by hand
-- `js/site.js`: sticky header, image viewer, prototype videos, the Now / Y2K switch
+- `js/site.js`: sticky header, image viewer, prototype videos, the Now / Y2K switch, contact form messages, back-to-top button
 - `scripts/bump-version.mjs`: updates the `?v=` cache numbers; `npm run build` runs it
 - `images/`, `video/`: project media
 
