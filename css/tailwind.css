@@ -214,6 +214,25 @@
     @media (hover: hover) { &:hover h3 { background-size: 100% 100%, 100% 100%; } }
   }
 
+  /* Contact sheet: three small frames from each project under its row in the project list.
+     Phones and touch screens: always shown. Desktop with a mouse: the strip opens when you hover over
+     (or tab to) the row, and the frames slide up one after another. Turned off for "reduce motion". */
+  .sheet { grid-column: 2 / -1; display: grid; grid-template-rows: 1fr; }
+  .sheet-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); min-height: 0; overflow: hidden; }
+  .sheet img {
+    width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px;
+    border: 1px solid var(--color-line); background: var(--color-surface);
+  }
+  @media (hover: hover) and (min-width: 900px) {
+    .sheet { grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3, .7, .2, 1); }
+    .sheet img { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .45s cubic-bezier(.3, .7, .2, 1); }
+    .sheet img:nth-child(2) { transition-delay: .06s; }
+    .sheet img:nth-child(3) { transition-delay: .12s; }
+    .track:is(:hover, :focus-visible) .sheet { grid-template-rows: 1fr; }
+    .track:is(:hover, :focus-visible) .sheet img { opacity: 1; translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheet, .sheet img { transition: none; } }
+
   /* Project pages: content column aligned to the home page's left edge */
   .page {
     max-width: calc(60rem + 2 * var(--spacing-gutter));
@@ -429,6 +448,7 @@ html.y2k {
   }
   & .track::before { color: #990044; font-family: "Courier New", monospace; }
   & .track .dots { border-color: var(--win-shadow); }
+  & .sheet img { border: 0; border-radius: 0; box-shadow: var(--bevel-in); padding: 2px; background: #FFF; }
   & .track > :nth-child(3) { color: #333; } /* the year */
   & .track { text-decoration: none; }  /* only the title reads as the link, not the whole row */
   & .track h3 { background: none; color: #2E0A80; text-decoration: underline; }
