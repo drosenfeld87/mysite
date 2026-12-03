@@ -214,20 +214,29 @@
     @media (hover: hover) { &:hover h3 { background-size: 100% 100%, 100% 100%; } }
   }
 
-  /* Contact sheet: three small frames from each project under its row in the project list.
-     Phones and touch screens: always shown. Desktop with a mouse: the strip opens when you hover over
-     (or tab to) the row, and the frames slide up one after another. Turned off for "reduce motion". */
+  /* Contact sheet: images from each project under its row in the project list.
+     Phones and touch screens: one wide image (.sheet-wide), always shown.
+     Desktop with a mouse: three small frames that open when you hover over (or tab to) the row,
+     sliding up one after another. Animation is turned off for "reduce motion". */
   .sheet { grid-column: 2 / -1; display: grid; grid-template-rows: 1fr; }
-  .sheet-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); min-height: 0; overflow: hidden; }
+  .sheet-frames { display: grid; gap: clamp(8px, 1.2vw, 16px); min-height: 0; overflow: hidden; }
+  .sheet img:not(.sheet-wide) { display: none; }
+  .sheet .sheet-wide { aspect-ratio: 16 / 9; }
   .sheet img {
     width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px;
     border: 1px solid var(--color-line); background: var(--color-surface);
   }
   @media (hover: hover) and (min-width: 900px) {
     .sheet { grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3, .7, .2, 1); }
+    /* closed: cancel the row gap above the empty strip, so closed rows are the same height as before */
+    .track:has(.sheet) .track-meta { margin-bottom: -12px; transition: margin-bottom .45s cubic-bezier(.3, .7, .2, 1); }
+    .track:is(:hover, :focus-visible) .track-meta { margin-bottom: 0; }
+    .sheet-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sheet img:not(.sheet-wide) { display: block; }
+    .sheet .sheet-wide { display: none; }
     .sheet img { opacity: 0; translate: 0 14px; transition: opacity .35s, translate .45s cubic-bezier(.3, .7, .2, 1); }
-    .sheet img:nth-child(2) { transition-delay: .06s; }
-    .sheet img:nth-child(3) { transition-delay: .12s; }
+    .sheet img:nth-child(3) { transition-delay: .06s; }
+    .sheet img:nth-child(4) { transition-delay: .12s; }
     .track:is(:hover, :focus-visible) .sheet { grid-template-rows: 1fr; }
     .track:is(:hover, :focus-visible) .sheet img { opacity: 1; translate: 0 0; }
   }
