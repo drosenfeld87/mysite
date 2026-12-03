@@ -60,6 +60,12 @@ browsers fetch the new files instead of an old cached copy. After editing only `
 Images are WebP. Most have three sizes: `name.webp` (full), `name-1200.webp` and `name-800.webp`, and the pages list them
 in `srcset` so phones download a smaller file. To add an image, export the three sizes, then copy an existing `<img>` tag.
 
+## Home page thumbnails
+Each project in the home page list has a contact sheet: three small frames that open on hover on desktop, and one wide image
+on phones. The images are in `images/sheet/` (3:2 frames at 480×320, wide images at 960×540, saved as .webp). They're
+decorative, so they have empty alt text and are hidden from screen readers; each project page has the full images.
+To swap one, replace the file with the same name and size. Use finished work only, not work in progress.
+
 ## Contact form
 Uses Web3Forms (web3forms.com, free plan: 250 messages a month). The form posts to Web3Forms with the access key in a
 hidden field; the key only says which inbox to use, so it's fine in the page source. Manage it, or see messages, at web3forms.com.
